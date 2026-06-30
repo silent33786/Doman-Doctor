@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium control panel and automation dashboard for orchestrating anti-detect browser profiles">
+    <title>Antidetect Automation Control Panel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <h2 class="brand-title">ADVANCED DOCTOR</h2>
+                <span class="brand-subtitle">Browser Orchestrator</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" id="btn-tab-dashboard" data-tab="tab-dashboard">
+                    <span class="nav-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" id="btn-tab-api" data-tab="tab-api">
+                    <span class="nav-icon">🔌</span> API Center
+                </button>
+                <button class="nav-btn" id="btn-tab-proxy" data-tab="tab-proxy">
+                    <span class="nav-icon">🛡️</span> Proxy Management
+                </button>
+                <button class="nav-btn" id="btn-tab-campaigns" data-tab="tab-campaigns">
+                    <span class="nav-icon">🔗</span> Campaigns &amp; URLs
+                </button>
+                <button class="nav-btn" id="btn-tab-ua" data-tab="tab-ua">
+                    <span class="nav-icon">👥</span> User-Agent Manager
+                </button>
+                <button class="nav-btn" id="btn-tab-automation" data-tab="tab-automation">
+                    <span class="nav-icon">⚙️</span> Automation Settings
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <span class="version-badge">v1.0.0 Stable</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Global Header & Statistics -->
+            <header class="dashboard-header">
+                <!-- Control Panel Block -->
+                <div class="header-card ctrl-card">
+                    <div class="ctrl-row" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+                        <div class="ctrl-input-group">
+                            <label for="mode-select">Execution Mode:</label>
+                            <select id="mode-select">
+                                <option value="automation">Full Automation</option>
+                                <option value="creation">Profile Creation Only</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-input-group" id="limit-group">
+                            <label for="profile-limit-input">Profiles Limit:</label>
+                            <input type="number" id="profile-limit-input" value="10" min="1" style="width: 70px;">
+                        </div>
+                        <div class="ctrl-input-group check-group" style="display: flex; align-items: center; height: 35px; margin-bottom: 0;">
+                            <input type="checkbox" id="loop-mode-check" checked>
+                            <label for="loop-mode-check" style="margin-left: 6px; font-size: 13px; white-space: nowrap; user-select: none; cursor: pointer;">Continuous Loop</label>
+                        </div>
+                        <div class="ctrl-input-group">
+                            <label for="engine-select">Active Engine:</label>
+                            <select id="engine-select">
+                                <option value="AdsPower">AdsPower</option>
+                                <option value="Kameleo">Kameleo</option>
+                            </select>
+                        </div>
+                        <div class="ctrl-input-group" id="kameleo-proxy-type-group" style="display: none;">
+                            <label for="kameleo-proxy-type">Kameleo Proxy Type:</label>
+                            <select id="kameleo-proxy-type" style="width: 100px;">
+                                <option value="http">HTTP</option>
+                                <option value="socks5">SOCKS5</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="btn-start-automation" class="btn btn-primary">▶ START</button>
+                        <button id="btn-stop-automation" class="btn btn-danger" disabled>■ STOP</button>
+                    </div>
+                </div>
+
+                <!-- Metric Summary Indicators -->
+                <div class="metrics-container">
+                    <div class="metric-card" id="metric-total-profiles">
+                        <span class="metric-label">TOTAL PROFILES</span>
+                        <span class="metric-value text-blue" id="lbl-total-profiles">Fetching...</span>
+                    </div>
+                    <div class="metric-card" id="metric-completed">
+                        <span class="metric-label">COMPLETED</span>
+                        <span class="metric-value text-green" id="lbl-completed">0</span>
+                    </div>
+                    <div class="metric-card" id="metric-failed">
+                        <span class="metric-label">FAILED / REMAINING</span>
+                        <span class="metric-value text-red" id="lbl-failed">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Pages Stack -->
+            <section class="pages-container">
+                
+                <!-- Page 0: Console Log Page -->
+                <div class="page-pane active" id="tab-dashboard">
+                    <h1 class="page-title">Automation Activity Console Logs</h1>
+                    <div class="console-box" id="console-output"></div>
+                    <button class="btn btn-secondary mt-12" id="btn-clear-logs">Clear Console Logs</button>
+                </div>
+
+                <!-- Page 1: API Configuration Center -->
+                <div class="page-pane" id="tab-api">
+                    <h1 class="page-title">API Center Settings</h1>
+                    <div class="settings-grid">
+                        <!-- AdsPower Integration Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">🔌 AdsPower Config Integration</h3>
+                            <div class="form-group">
+                                <label for="adspower-url">Local Endpoint URL:</label>
+                                <input type="text" id="adspower-url" placeholder="e.g. http://127.0.0.1:50325">
+                            </div>
+                            <div class="form-group">
+                                <label for="adspower-key">Authorization API Key (Optional):</label>
+                                <input type="password" id="adspower-key" placeholder="Bearer Token">
+                            </div>
+                            <button class="btn btn-secondary w-100" id="btn-verify-adspower">Verify AdsPower Connection</button>
+                        </div>
+
+                        <!-- Kameleo Integration Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">🔌 Kameleo Config Integration</h3>
+                            <div class="form-group">
+                                <label for="kameleo-url">Local Endpoint URL:</label>
+                                <input type="text" id="kameleo-url" placeholder="e.g. http://localhost:5050">
+                            </div>
+                            <div class="form-group">
+                                <label for="kameleo-key">Authorization Key / Token (Optional):</label>
+                                <input type="password" id="kameleo-key" placeholder="Access Token">
+                            </div>
+                            <button class="btn btn-secondary w-100" id="btn-verify-kameleo">Verify Kameleo Connection</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-16" id="btn-save-api">Save API Configurations</button>
+                </div>
+
+                <!-- Page 2: Proxy Management -->
+                <div class="page-pane" id="tab-proxy">
+                    <h1 class="page-title">Proxy Management</h1>
+                    <div class="settings-grid">
+                        <!-- Manual Imports -->
+                        <div class="settings-card flex-col">
+                            <h3 class="card-heading">🛡️ Manual Proxy Import</h3>
+                            <div class="form-group flex-fill">
+                                <label for="proxy-manual-input">Paste proxies (format: host:port, host:port:user:pass):</label>
+                                <textarea id="proxy-manual-input" class="textarea-flex" placeholder="127.0.0.1:8080&#10;192.168.1.100:9999:admin:secret"></textarea>
+                            </div>
+                            <button class="btn btn-primary w-100 mt-12" id="btn-validate-proxies">Validate &amp; Filter Live Proxies</button>
+                        </div>
+
+                        <!-- GonzoProxy API -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">🛡️ GonzoProxy API Fetcher</h3>
+                            <div class="form-group">
+                                <label for="proxy-api-key">GonzoProxy API Key:</label>
+                                <input type="password" id="proxy-api-key" placeholder="x-api-key">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="proxy-api-country">Country ISO:</label>
+                                    <input type="text" id="proxy-api-country" placeholder="US">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="proxy-api-count">Proxy Count:</label>
+                                    <input type="number" id="proxy-api-count" value="5">
+                                </div>
+                            </div>
+                            <div class="form-group check-group">
+                                <input type="checkbox" id="proxy-api-rot">
+                                <label for="proxy-api-rot">IP Rotation (Sticky if unchecked)</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="proxy-api-ttl">TTL / Interval:</label>
+                                    <input type="number" id="proxy-api-ttl" value="12">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="proxy-api-ttl-unit">TTL Unit:</label>
+                                    <select id="proxy-api-ttl-unit">
+                                        <option value="hours">hours</option>
+                                        <option value="minutes">minutes</option>
+                                        <option value="seconds">seconds</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="proxy-api-format">Output Format:</label>
+                                <select id="proxy-api-format">
+                                    <option value="user:pass@ip:port">user:pass@ip:port</option>
+                                    <option value="1">ip:port:user:pass (Format 1)</option>
+                                    <option value="2">user:pass:ip:port (Format 2)</option>
+                                    <option value="3">ip:port@user:pass (Format 3)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary w-100" id="btn-fetch-api-proxies">Generate &amp; Fetch Proxies</button>
+                        </div>
+                    </div>
+
+                    <!-- Rotation State Summary -->
+                    <div class="status-summary-card mt-16">
+                        <div class="summary-details">
+                            <h4 class="summary-title">🔄 Proxy Rotation Manager State</h4>
+                            <p class="summary-stats-text" id="lbl-proxy-stats">Total: 0 | Used: 0 | Available: 0</p>
+                        </div>
+                        <button class="btn btn-secondary" id="btn-reset-proxy-session">Reset Used Session History</button>
+                    </div>
+                </div>
+
+                <!-- Page 3: Campaigns & Referral URL Config -->
+                <div class="page-pane" id="tab-campaigns">
+                    <div class="flex-row justify-between align-center mb-16">
+                        <h1 class="page-title no-margin">🔗 Campaign Referral Configuration</h1>
+                        <button class="btn btn-secondary" id="btn-add-campaign-row">➕ Add URL Pair</button>
+                    </div>
+                    
+                    <div class="campaigns-scroll-box">
+                        <div class="campaign-header-row" style="display: flex; gap: 8px; font-weight: bold; margin-bottom: 8px;">
+                            <div class="col-header" style="flex: 2;">Landing Page URL</div>
+                            <div class="col-header" style="flex: 2;">Target Website URL</div>
+                            <div class="col-header" style="width: 100px; text-align: center;">Weight (%)</div>
+                            <div class="col-header" style="width: 60px; text-align: center;">Delete</div>
+                        </div>
+                        <div class="campaign-rows-container" id="campaign-rows-list">
+                            <!-- Dynamic campaign rows will be injected here -->
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary mt-16" id="btn-save-campaigns">Save Campaigns Configuration</button>
+                </div>
+
+                <!-- Page 4: User-Agent Manager -->
+                <div class="page-pane" id="tab-ua">
+                    <h1 class="page-title">User-Agent Manager</h1>
+                    
+                    <div class="settings-grid">
+                        <!-- Preset Panel -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">👥 Default Browser User-Agent Presets</h3>
+                            <div class="form-group check-group">
+                                <input type="checkbox" id="ua-mode-preset-check">
+                                <label for="ua-mode-preset-check">Use Standard Fingerprint User-Agent (Default)</label>
+                            </div>
+                            <div class="form-group">
+                                <label for="ua-preset-os-select">Target OS Preset:</label>
+                                <select id="ua-preset-os-select">
+                                    <option value="Windows">Windows</option>
+                                    <option value="Android">Android</option>
+                                    <option value="iOS">iOS</option>
+                                    <option value="macOS">macOS</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Weights Panel -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">📊 OS Weight Distributions (%)</h3>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="weight-win">Windows (%):</label>
+                                    <input type="number" id="weight-win" value="50" min="0" max="100">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="weight-and">Android (%):</label>
+                                    <input type="number" id="weight-and" value="20" min="0" max="100">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="weight-ios">iOS (%):</label>
+                                    <input type="number" id="weight-ios" value="15" min="0" max="100">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="weight-mac">macOS (%):</label>
+                                    <input type="number" id="weight-mac" value="15" min="0" max="100">
+                                </div>
+                            </div>
+                            <div class="weight-total-badge text-green" id="lbl-weight-total">Total Sum: 100% (Valid)</div>
+                        </div>
+                    </div>
+
+                    <!-- Custom UA Panel -->
+                    <div class="settings-card mt-16">
+                        <h3 class="card-heading">👥 Custom Fingerprint User-Agent Mode</h3>
+                        <div class="form-group check-group">
+                            <input type="checkbox" id="ua-mode-custom-check">
+                            <label for="ua-mode-custom-check">Enable Custom User-Agent Spoofing</label>
+                        </div>
+                        <div class="form-group">
+                            <label for="ua-custom-os-select">Target Operating System:</label>
+                            <select id="ua-custom-os-select">
+                                <option value="Windows">Windows</option>
+                                <option value="macOS">macOS</option>
+                                <option value="Android">Android</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ua-custom-list">Custom User-Agent Strings List (one per line):</label>
+                            <textarea id="ua-custom-list" class="textarea-small" placeholder="Mozilla/5.0..."></textarea>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary mt-16" id="btn-save-ua">Save User-Agent Configuration</button>
+                </div>
+
+                <!-- Page 5: Automation Settings -->
+                <div class="page-pane" id="tab-automation">
+                    <h1 class="page-title">Automation Settings</h1>
+                    <div class="settings-grid">
+                        <!-- Page 1 Stay Time Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">⏱️ Page 1 Stay Duration</h3>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="page1-stay-min">Minimum Stay (sec):</label>
+                                    <input type="number" id="page1-stay-min" value="30" min="0">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="page1-stay-max">Maximum Stay (sec):</label>
+                                    <input type="number" id="page1-stay-max" value="40" min="0">
+                                </div>
+                            </div>
+                            <span class="form-desc" style="font-size: 11px; color: var(--color-dim);">Configures random stay/interaction time on the primary target landing page.</span>
+                        </div>
+
+                        <!-- Page 2 Stay Time Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">⏱️ Page 2 Stay Duration</h3>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="page2-stay-min">Minimum Stay (sec):</label>
+                                    <input type="number" id="page2-stay-min" value="40" min="0">
+                                </div>
+                                <div class="form-group col-6">
+                                    <label for="page2-stay-max">Maximum Stay (sec):</label>
+                                    <input type="number" id="page2-stay-max" value="55" min="0">
+                                </div>
+                            </div>
+                            <span class="form-desc" style="font-size: 11px; color: var(--color-dim);">Configures random stay/interaction time on the secondary internal target page.</span>
+                        </div>
+
+                        <!-- Power Zone Settings Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">⚡ Power Zone</h3>
+                            <div class="form-group check-group">
+                                <input type="checkbox" id="power-zone-check">
+                                <label for="power-zone-check" style="font-weight: 600; cursor: pointer; user-select: none; margin-left: 6px;">Enable Power Zone (Keep Profile &amp; Browser Open)</label>
+                            </div>
+                            <span class="form-desc" style="font-size: 11px; color: var(--color-dim); display: block; margin-top: 8px;">
+                                When enabled, the browser profile will remain open and will NOT be deleted after automation completes.
+                            </span>
+                        </div>
+
+                        <!-- Advertiser Flow Settings Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">📢 Advertiser Flow (Faker Form Filler)</h3>
+                            <div class="form-group">
+                                <label for="advertiser-flow-select">Status (ON/OFF):</label>
+                                <select id="advertiser-flow-select" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border-input); padding: 8px; color: var(--color-text); border-radius: var(--border-radius);">
+                                    <option value="false">OFF</option>
+                                    <option value="true">ON</option>
+                                </select>
+                            </div>
+                            <span class="form-desc" style="font-size: 11px; color: var(--color-dim); display: block; margin-top: 8px;">
+                                When ON, clicks an advertiser link from Page 2, stays for 5-7 internal pages, scrolls, and automatically fills any forms using fake identity generation (faker.js).
+                            </span>
+                        </div>
+
+                        <!-- Floating Button Settings Card -->
+                        <div class="settings-card">
+                            <h3 class="card-heading">🔘 Floating Autofill Button</h3>
+                            <div class="form-group">
+                                <label for="floating-button-select">Status (ON/OFF):</label>
+                                <select id="floating-button-select" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border-input); padding: 8px; color: var(--color-text); border-radius: var(--border-radius);">
+                                    <option value="false">OFF</option>
+                                    <option value="true">ON</option>
+                                </select>
+                            </div>
+                            <span class="form-desc" style="font-size: 11px; color: var(--color-dim); display: block; margin-top: 8px;">
+                                When ON, injects a draggable floating button ("⚡ Fill Form") inside the automated browser. Click it anytime to fill the current page's form using Faker.
+                            </span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-16" id="btn-save-automation-settings">Save Automation Settings</button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+    
+    <!-- Render Script -->
+    <script src="renderer.js"></script>
+</body>
+</html>

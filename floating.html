@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Floating Autofill</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: transparent;
+            overflow: hidden;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+        }
+        .fire-circle {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #f97316 0%, #ef4444 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: grab;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: firePulse 2s infinite ease-in-out;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        .fire-circle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.9);
+        }
+        .fire-circle:active {
+            cursor: grabbing;
+        }
+        
+        .menu {
+            margin-top: 8px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 12px;
+            width: 120px;
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+        }
+        .menu-item {
+            padding: 6px 10px;
+            color: #f1f5f9;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, color 0.2s;
+            user-select: none;
+        }
+        .menu-item:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ffedd5;
+        }
+        .menu-item span {
+            font-size: 12px;
+        }
+
+        @keyframes firePulse {
+            0% { box-shadow: 0 0 10px rgba(249, 115, 22, 0.5); }
+            50% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(249, 115, 22, 0.5); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="drag-handle" class="fire-circle" title="Click to show menu / Drag to move">
+            🔥
+        </div>
+        <div id="menu-panel" class="menu">
+            <div class="menu-item" onclick="triggerFill('firstname')">
+                <span>👤</span> First Name
+            </div>
+            <div class="menu-item" onclick="triggerFill('lastname')">
+                <span>👤</span> Last Name
+            </div>
+            <div class="menu-item" onclick="triggerFill('fullname')">
+                <span>👤</span> Full Name
+            </div>
+            <div class="menu-item" onclick="triggerFill('email')">
+                <span>✉️</span> Email
+            </div>
+            <div class="menu-item" onclick="triggerFill('phone')">
+                <span>📞</span> Phone
+            </div>
+            <div class="menu-item" onclick="triggerFill('message')">
+                <span>📝</span> Message
+            </div>
+            <div class="menu-item" onclick="triggerFill('all')" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4px; padding-top: 6px; color: #f97316;">
+                <span>⚡</span> Fill Form (All)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+
+        let isDragging = false;
+        let startX, startY;
+        let hasMoved = false;
+        let menuOpen = false;
+
+        const handle = document.getElementById('drag-handle');
+        const menuPanel = document.getElementById('menu-panel');
+
+        handle.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.screenX;
+            startY = e.screenY;
+            hasMoved = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.screenX - startX;
+                const deltaY = e.screenY - startY;
+                if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) {
+                    hasMoved = true;
+                }
+                startX = e.screenX;
+                startY = e.screenY;
+                ipcRenderer.send('move-floating-window', { deltaX, deltaY });
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Click to toggle menu
+        handle.addEventListener('click', () => {
+            if (hasMoved) return; // Do not open menu if they dragged the logo
+            
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                menuPanel.style.display = 'flex';
+                // Resize Electron window to fit menu
+                ipcRenderer.send('resize-floating-window', { width: 130, height: 300 });
+            } else {
+                menuPanel.style.display = 'none';
+                // Resize back to circle only
+                ipcRenderer.send('resize-floating-window', { width: 70, height: 70 });
+            }
+        });
+
+        function triggerFill(type) {
+            ipcRenderer.send('trigger-floating-autofill', { type });
+            // Collapse menu after select
+            menuOpen = false;
+            menuPanel.style.display = 'none';
+            ipcRenderer.send('resize-floating-window', { width: 70, height: 70 });
+        }
+    </script>
+</body>
+</html>

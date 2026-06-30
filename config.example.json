@@ -1,0 +1,41 @@
+{
+    "adspower_url": "http://127.0.0.1:50325",
+    "adspower_key": "YOUR_ADSPOWER_KEY_HERE",
+    "kameleo_url": "http://localhost:5050",
+    "kameleo_key": "YOUR_KAMELEO_KEY_HERE",
+    "proxy_manual_text": "socks5://ip:port:username:password",
+    "proxy_api_key": "YOUR_PROXY_API_KEY_HERE",
+    "proxy_api_country": "US",
+    "proxy_api_count": 100,
+    "proxy_api_rotation": true,
+    "proxy_api_ttl": 12,
+    "proxy_api_ttl_unit": "minutes",
+    "proxy_api_format": "1",
+    "campaigns": [
+        {
+            "landing_url": "https://www.youtube.com/@bahawalpurisprank4978",
+            "target_url": "https://neuroaxislabs.io"
+        }
+    ],
+    "ua_mode": "preset",
+    "ua_preset_os": "Windows",
+    "ua_custom_os": "Android",
+    "ua_custom_list": "",
+    "profile_run_limit": 1,
+    "ua_weights": {
+        "Windows": 100,
+        "Android": 0,
+        "iOS": 0,
+        "macOS": 0
+    },
+    "active_engine": "AdsPower",
+    "loop_mode": true,
+    "execution_mode": "automation",
+    "page1_stay_min": 30,
+    "page1_stay_max": 40,
+    "page2_stay_min": 40,
+    "page2_stay_max": 55,
+    "power_zone": false,
+    "advertiser_flow": false,
+    "floating_button": true
+}

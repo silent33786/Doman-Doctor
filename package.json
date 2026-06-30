@@ -1,0 +1,51 @@
+{
+  "name": "advanced-doctor-orchestrator",
+  "version": "1.0.0",
+  "description": "Premium Electron dashboard and automation engine for coordinate anti-detect browser profiles",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test-backend.js",
+    "dist": "electron-builder --win"
+  },
+  "keywords": [
+    "electron",
+    "playwright",
+    "adspower",
+    "kameleo",
+    "proxy"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@faker-js/faker": "^10.5.0",
+    "playwright-core": "^1.44.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.advanced.doctor",
+    "productName": "AdvancedDoctor",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "**/*",
+      "!node_modules/electron-builder/**/*",
+      "!test-backend.js",
+      "!Adspower Api documentation.txt",
+      "!Kameleo API.txt",
+      "!Proxy API.txt",
+      "!.git/**/*",
+      "!config.json"
+    ]
+  }
+}

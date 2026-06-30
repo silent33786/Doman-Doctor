@@ -1,0 +1,618 @@
+/* -------------------------------------------------------------
+   Advanced Doctor UI Core Styling - Premium Slate/Dark Theme
+------------------------------------------------------------- */
+
+:root {
+    --bg-primary: #121214;
+    --bg-secondary: #18181c;
+    --bg-card: #1c1c21;
+    --bg-input: #24242b;
+    --bg-console: #0c0c0e;
+    
+    --border-color: #282830;
+    --border-input: #33333f;
+    --border-hover: #4b4b5a;
+    
+    --color-text: #f3f4f6;
+    --color-dim: #9ca3af;
+    --color-dark: #4b5563;
+    
+    --color-primary: #3b82f6;
+    --color-primary-hover: #2563eb;
+    --color-primary-active: #1d4ed8;
+    
+    --color-success: #10b981;
+    --color-danger: #ef4444;
+    --color-danger-hover: #dc2626;
+    
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Roboto Mono', 'Consolas', monospace;
+    
+    --transition-quick: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 13px;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------------
+   Layout Structure
+------------------------------------------------------------- */
+
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    z-index: 10;
+}
+
+.sidebar-brand {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.brand-title {
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+    color: var(--color-dim);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-top: 4px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--color-dim);
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition-quick);
+}
+
+.nav-btn:hover {
+    background-color: #222228;
+    color: var(--color-text);
+}
+
+.nav-btn.active {
+    background-color: #1e293b;
+    color: var(--color-primary);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 0 var(--color-primary);
+}
+
+.nav-icon {
+    font-size: 16px;
+}
+
+.sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.version-badge {
+    color: var(--color-dark);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Main Workspace */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+/* -------------------------------------------------------------
+   Header Control & Metrics
+------------------------------------------------------------- */
+
+.dashboard-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+/* Global Controls Card */
+.header-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 2;
+}
+
+.ctrl-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.ctrl-input-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ctrl-input-group label {
+    font-size: 11px;
+    color: var(--color-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ctrl-input-group input[type='number'] {
+    width: 60px;
+    padding: 6px;
+    text-align: center;
+}
+
+.ctrl-input-group select {
+    width: 100px;
+    padding: 6px;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 160px;
+}
+
+.btn {
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 13px;
+    border: 1px solid var(--border-input);
+    color: var(--color-text);
+    background-color: #282830;
+    transition: var(--transition-quick);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: #32323c;
+    border-color: var(--border-hover);
+}
+
+.btn:active:not(:disabled) {
+    background-color: #1e1e24;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border: none;
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+    background-color: var(--color-primary-active);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    border: none;
+    color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--color-danger-hover);
+}
+
+.btn-secondary {
+    background-color: #282830;
+}
+
+/* Metrics Cards */
+.metrics-container {
+    display: flex;
+    gap: 12px;
+    flex: 3;
+}
+
+.metric-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid #2e2e38;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metric-card:hover {
+    border-color: var(--color-primary);
+}
+
+.metric-label {
+    color: var(--color-dim);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.text-blue { color: var(--color-primary); }
+.text-green { color: var(--color-success); }
+.text-red { color: var(--color-danger); }
+
+/* -------------------------------------------------------------
+   Pages Container
+------------------------------------------------------------- */
+
+.pages-container {
+    flex-grow: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-pane {
+    display: none;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.page-pane.active {
+    display: flex;
+}
+
+.page-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--color-text);
+}
+
+.page-title.no-margin {
+    margin-bottom: 0;
+}
+
+/* Form Controls */
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-dim);
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 13px;
+    width: 100%;
+    outline: none;
+    transition: var(--transition-quick);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-primary);
+    background-color: #292933;
+}
+
+/* Checkbox */
+.check-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.check-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.check-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* -------------------------------------------------------------
+   Page Components
+------------------------------------------------------------- */
+
+/* Page 0: Console logs */
+.console-box {
+    background-color: var(--bg-console);
+    border: 1px solid #1f1f23;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-success);
+    flex-grow: 1;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    line-height: 1.5;
+}
+
+/* Page 1, 2, 4 Layout Grid */
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.settings-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-card:hover {
+    border-color: var(--color-primary);
+}
+
+.card-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.col-6 {
+    flex: 1;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-fill {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.textarea-flex {
+    flex-grow: 1;
+    resize: none;
+    min-height: 200px;
+}
+
+.textarea-small {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Proxy status summary card */
+.status-summary-card {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.summary-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-success);
+    margin-bottom: 4px;
+}
+
+.summary-stats-text {
+    font-family: var(--font-mono);
+    color: #d1d5db;
+}
+
+/* Page 3: Campaigns List */
+.campaigns-scroll-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    min-height: 250px;
+}
+
+.campaign-header-row {
+    display: flex;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 16px;
+    font-weight: 600;
+    color: var(--color-dim);
+}
+
+.col-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.flex-grow {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.width-50 {
+    width: 50px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.campaign-rows-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campaign-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.campaign-row input {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.btn-row-del {
+    width: 40px;
+    height: 35px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* User Agent Manager Weight distrib elements */
+.weight-total-badge {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 4px;
+    display: inline-block;
+}
+
+/* -------------------------------------------------------------
+   Utilities / Spacers
+------------------------------------------------------------- */
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.w-100 { width: 100%; }
+
+/* Scrollbars styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-hover);
+}
